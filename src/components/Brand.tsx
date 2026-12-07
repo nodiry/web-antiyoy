@@ -43,12 +43,10 @@ export function Cooked() {
     <p className="text-center text-xs text-gray-500">
       {before}
       <a
-        href="https://github.com/nodiry"
-        target="_blank"
-        rel="noreferrer"
+        href="https://glasscube.uz"
         className="text-gray-300 underline underline-offset-4 hover:text-white"
       >
-        Nodiry
+        glasscube
       </a>
       {after}
     </p>

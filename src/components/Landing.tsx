@@ -23,7 +23,7 @@ export default function Landing({ lang, onLang }: { lang: Lang; onLang: (lang: L
     <div className="h-full overflow-y-auto overscroll-none bg-gray-950 text-gray-300">
       <header className="sticky top-0 z-20 border-b border-gray-800 bg-gray-950/85 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-2 px-4">
-          <Brand href="https://glasscube.uz" />
+          <Brand href="/" />
           <nav className="flex shrink-0 items-center">
             <LangMenu lang={lang} setLang={onLang} />
             <SiteLinks />
