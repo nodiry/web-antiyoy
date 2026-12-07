@@ -1,5 +1,9 @@
 import { useState, useRef, useEffect } from "react";
 import { GameState } from "../types";
+import { t } from "../lib/i18n";
+import type { Lang } from "../lib/lang";
+import { Brand, SiteLinks, REPO, GithubIcon } from "./Brand";
+import { LangMenu } from "./LangMenu";
 import {
   getProvinces,
   getPlayerTotalGold,
@@ -18,6 +22,8 @@ interface Props {
   onToggleMusic: () => void;
   onOpenSettings: () => void;
   onOpenRules: () => void;
+  lang: Lang;
+  onLang: (lang: Lang) => void;
 }
 
 function PlayerRow({
@@ -50,7 +56,7 @@ function PlayerRow({
         )}
       </span>
       <span className="text-white text-xs font-medium min-w-[36px]">
-        {isMe ? "You" : p.name}
+        {isMe ? t("You") : t(p.name)}
       </span>
       {p.alive ? (
         <>
@@ -68,7 +74,7 @@ function PlayerRow({
           </span>
         </>
       ) : (
-        <span className="text-red-500 text-xs ml-auto">Eliminated</span>
+        <span className="text-red-500 text-xs ml-auto">{t("Eliminated")}</span>
       )}
     </div>
   );
@@ -85,6 +91,8 @@ export default function TopBar({
   onToggleMusic,
   onOpenSettings,
   onOpenRules,
+  lang,
+  onLang,
 }: Props) {
   const [statsOpen, setStatsOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -134,11 +142,8 @@ export default function TopBar({
       {/* ══ DESKTOP BAR ══ */}
       <div className="hidden md:flex items-center h-11 px-4 bg-gray-950 border-b border-gray-800 gap-3 text-sm">
         {/* Logo + Turn */}
-        <div className="flex items-center gap-1 flex-shrink-0">
-          <img src="/favicon.png" alt="ANTIYOY" className="w-5 h-5" />
-          <span className="text-white font-black tracking-widest text-sm">
-            ANTIYOY
-          </span>
+        <div className="flex items-center gap-2 flex-shrink-0">
+          <Brand href="#" />
           <span className="text-gray-600 text-xs font-mono">T{state.turn}</span>
         </div>
 
@@ -154,7 +159,7 @@ export default function TopBar({
           />
           {isPreview && (
             <span className="text-yellow-500/80 text-[9px] font-bold uppercase tracking-wide">
-              enemy
+              {t("enemy")}
             </span>
           )}
           <span className="text-yellow-300 font-bold text-sm">
@@ -180,7 +185,7 @@ export default function TopBar({
           onMouseLeave={handleStatsLeave}
         >
           <button className={`${btnBase} flex items-center gap-1`}>
-            Stats
+            {t("Stats")}
             <svg className="w-3 h-3 opacity-50" fill="none" viewBox="0 0 8 5">
               <path
                 d="M1 1l3 3 3-3"
@@ -197,7 +202,7 @@ export default function TopBar({
               onMouseLeave={handleStatsLeave}
             >
               <p className="text-[10px] text-gray-600 uppercase tracking-wider px-2 mb-1">
-                Armies
+                {t("Armies")}
               </p>
               {state.players.map((p) => (
                 <PlayerRow
@@ -211,18 +216,24 @@ export default function TopBar({
           )}
         </div>
 
-        <button onClick={onOpenRules} className={btnBase} title="Game Rules">
-          Rules
+        <button onClick={onOpenRules} className={btnBase} title={t("Game Rules")}>
+          {t("Rules")}
         </button>
-        <button onClick={onOpenSettings} className={btnBase} title="Settings">
+        <button onClick={onOpenSettings} className={btnBase} title={t("Settings")}>
           <span className="text-base leading-none">⚙</span>
         </button>
         <button
           onClick={onNewGame}
           className="px-3 py-1 rounded-lg border border-yellow-600 bg-yellow-600/10 text-yellow-300 hover:bg-yellow-500 hover:text-black font-bold text-xs transition-colors flex-shrink-0"
         >
-          New Game
+          {t("New Game")}
         </button>
+
+        <div className="w-px h-5 bg-gray-800 flex-shrink-0" />
+        <div className="flex items-center flex-shrink-0">
+          <LangMenu lang={lang} setLang={onLang} />
+          <SiteLinks />
+        </div>
       </div>
 
       {/* ══ MOBILE BAR ══ */}
@@ -232,9 +243,9 @@ export default function TopBar({
       >
         {/* Logo + Turn */}
         <div className="flex items-center gap-1.5 flex-shrink-0">
-          <span className="text-white font-black text-sm tracking-widest">
-            A
-          </span>
+          <a href="#" aria-label="glasscube Antiyoy">
+            <img src="/favicon.png" alt="" className="w-6 h-6" />
+          </a>
           <span className="text-gray-600 text-[11px] font-mono">
             T{state.turn}
           </span>
@@ -293,6 +304,8 @@ export default function TopBar({
             ))}
         </div>
 
+        <LangMenu lang={lang} setLang={onLang} />
+
         {/* Menu toggle */}
         <button
           onPointerDown={() => {
@@ -308,7 +321,7 @@ export default function TopBar({
         {mobileStatsOpen && (
           <div className="absolute top-full left-0 right-0 z-50 bg-gray-900 border-b border-gray-700 shadow-2xl p-2">
             <p className="text-[10px] text-gray-600 uppercase tracking-wider px-2 mb-1">
-              Armies
+              {t("Armies")}
             </p>
             {state.players.map((p) => (
               <PlayerRow
@@ -331,7 +344,7 @@ export default function TopBar({
               }}
               className="w-full py-2 rounded-lg bg-gray-800 border border-gray-700 text-gray-200 text-sm font-medium text-left px-3"
             >
-              ⚙ Settings
+              ⚙ {t("Settings")}
             </button>
             <button
               onPointerDown={() => {
@@ -340,20 +353,20 @@ export default function TopBar({
               }}
               className="w-full py-2 rounded-lg bg-gray-800 border border-gray-700 text-gray-200 text-sm font-medium text-left px-3"
             >
-              ? Rules
+              ? {t("Rules")}
             </button>
             <div className="flex gap-2">
               <button
                 onPointerDown={onToggleSound}
                 className={`flex-1 py-1.5 rounded-lg border text-xs font-medium transition-colors ${soundOn ? "bg-green-900/50 border-green-700 text-green-300" : "bg-gray-800 border-gray-700 text-gray-500"}`}
               >
-                {soundOn ? "🔊" : "🔇"} SFX
+                {soundOn ? "🔊" : "🔇"} {t("Sound")}
               </button>
               <button
                 onPointerDown={onToggleMusic}
                 className={`flex-1 py-1.5 rounded-lg border text-xs font-medium transition-colors ${musicOn ? "bg-green-900/50 border-green-700 text-green-300" : "bg-gray-800 border-gray-700 text-gray-500"}`}
               >
-                🎵 {musicOn ? "On" : "Off"}
+                🎵 {musicOn ? t("On") : t("Off")}
               </button>
             </div>
             <button
@@ -363,8 +376,16 @@ export default function TopBar({
               }}
               className="w-full py-2 rounded-lg bg-yellow-500 text-black font-bold text-sm hover:bg-yellow-400 transition-colors"
             >
-              New Game
+              {t("New Game")}
             </button>
+            <div className="flex items-center justify-between border-t border-gray-800 pt-2 text-xs">
+              <a href={REPO} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-gray-400 hover:text-white">
+                <GithubIcon size={13} /> GitHub
+              </a>
+              <a href="https://glasscube.uz" className="text-gray-400 hover:text-white">
+                glasscube.uz
+              </a>
+            </div>
           </div>
         )}
       </div>

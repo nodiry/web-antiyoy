@@ -290,7 +290,7 @@ export default function HexGrid({ state, onTileClick }: Props) {
   return (
     <div
       ref={containerRef}
-      className="w-full h-full bg-[#1a1a2e] overflow-hidden"
+      className="w-full h-full bg-[var(--map)] overflow-hidden"
       style={{ cursor: wasDragging.current ? 'grabbing' : 'grab', touchAction: 'pan-x pan-y' }}
       onPointerDown={e => {
         dragRef.current = { sx: e.clientX, sy: e.clientY, svp: evp }

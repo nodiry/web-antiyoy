@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n'
 import { GameState, UnitType, StructureType } from '../types'
 import { UNIT_STATS, UNIT_ORDER } from '../lib/constants'
 
@@ -67,7 +68,7 @@ export default function MobileControls({
       <button
         onPointerDown={onOpenRules}
         className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-900/80 border border-gray-600 text-gray-300 text-sm font-bold shadow touch-none select-none active:scale-95 transition-transform"
-        title="Game Rules"
+        title={t("Game Rules")}
       >
         ?
       </button>
@@ -78,13 +79,13 @@ export default function MobileControls({
         disabled={!isHumanTurn}
         className={`relative w-12 h-12 flex flex-col items-center justify-center rounded-full border-2 shadow-lg touch-none select-none transition-all ${
           isUnitActive
-            ? 'bg-green-800/95 border-green-400 text-white scale-110'
+            ? 'bg-green-800/95 border-green-400 text-[#fff] scale-110'
             : isHumanTurn
             ? 'bg-gray-900/90 border-gray-500 text-white active:scale-95'
             : 'bg-gray-900/60 border-gray-700 text-gray-600'
         }`}
       >
-        <img src={unitStat.sprite} alt={unitStat.label} className="w-7 h-7 object-contain" />
+        <img src={unitStat.sprite} alt={t(unitStat.label)} className="w-7 h-7 object-contain" />
         <div className="absolute -bottom-1 flex gap-0.5">
           {UNIT_ORDER.map((_, i) => (
             <span
@@ -103,7 +104,7 @@ export default function MobileControls({
         disabled={!isHumanTurn}
         className={`relative w-12 h-12 flex flex-col items-center justify-center rounded-full border-2 shadow-lg touch-none select-none transition-all ${
           isStructureActive
-            ? 'bg-blue-800/95 border-blue-400 text-white scale-110'
+            ? 'bg-blue-800/95 border-blue-400 text-[#fff] scale-110'
             : isHumanTurn
             ? 'bg-gray-900/90 border-gray-500 text-white active:scale-95'
             : 'bg-gray-900/60 border-gray-700 text-gray-600'
@@ -131,7 +132,7 @@ export default function MobileControls({
             ? 'bg-yellow-500/95 border-yellow-300 text-black active:scale-95'
             : 'bg-gray-900/60 border-gray-700 text-gray-600'
         }`}
-        title="End Turn"
+        title={t("End Turn")}
       >
         ▶
       </button>

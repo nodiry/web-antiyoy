@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n'
 import { GameState, UnitType, StructureType } from '../types'
 import { UNIT_STATS, STRUCTURE_STATS, UNIT_ORDER } from '../lib/constants'
 import { getPlayerTotalGold } from '../lib/gameEngine'
@@ -13,6 +14,8 @@ interface Props {
   onBuyStructure: (t: StructureType) => void
   onCancel: () => void
 }
+
+const STRUCTURE_NAMES: Record<StructureType, string> = { farm: 'Farm', tower: 'Tower', strongTower: 'Strong Tower', capital: 'Capital' }
 
 export default function BottomPanel({
   state,
@@ -30,28 +33,28 @@ export default function BottomPanel({
   const totalGold = getPlayerTotalGold(state, state.currentPlayer)
 
   const modeLabel = () => {
-    if (!isHumanTurn) return '⏳ AI is thinking...'
-    if (mode.type === 'unitSelected') return 'Unit selected — click a tile to move or attack'
-    if (mode.type === 'buyingUnit') return `Placing ${UNIT_STATS[mode.unitType].label} — click a friendly tile`
+    if (!isHumanTurn) return '⏳ ' + t('AI is thinking...')
+    if (mode.type === 'unitSelected') return t('Unit selected: click a tile to move or attack')
+    if (mode.type === 'buyingUnit') return t('Placing {item}: click a friendly tile', { item: t(UNIT_STATS[mode.unitType].label) })
     if (mode.type === 'buyingStructure') {
-      const label = STRUCTURE_STATS[mode.structureType].icon + ' ' + mode.structureType
-      return `Placing ${label} — click an empty friendly tile`
+      const label = STRUCTURE_STATS[mode.structureType].icon + ' ' + t(STRUCTURE_NAMES[mode.structureType])
+      return t('Placing {item}: click an empty friendly tile', { item: label })
     }
-    return 'Select a unit or buy one below'
+    return t('Select a unit or buy one below')
   }
 
   if (!isHumanTurn) {
     return (
       <div className="hidden md:flex items-center justify-center px-4 py-3 bg-gray-900 border-t border-gray-700 text-sm text-gray-400 flex-shrink-0 h-20">
-        <span className="animate-pulse">⏳ AI is playing...</span>
+        <span className="animate-pulse">⏳ {t('AI is playing...')}</span>
       </div>
     )
   }
 
   const structureButtons: Array<{ type: StructureType; label: string; cost?: number; note?: string }> = [
-    { type: 'tower', label: 'Tower' },
-    { type: 'strongTower', label: 'S.Tower' },
-    { type: 'farm', label: 'Farm', cost: farmCost, note: '+4 each' },
+    { type: 'tower', label: t('Tower') },
+    { type: 'strongTower', label: t('S.Tower') },
+    { type: 'farm', label: t('Farm'), cost: farmCost, note: t('+4 each') },
   ]
 
   return (
@@ -63,7 +66,7 @@ export default function BottomPanel({
             className="w-2 h-2 rounded-full inline-block mr-1"
             style={{ backgroundColor: player.color }}
           />
-          <span className="text-white">{player.name}</span>
+          <span className="text-white">{t(player.name)}</span>
           {' · '}
           <span className="text-yellow-400">💰 {totalGold}</span>
         </div>
@@ -83,18 +86,18 @@ export default function BottomPanel({
               key={u}
               onClick={() => onBuyUnit(u)}
               disabled={!canAfford}
-              title={`${stats.label} — cost ${stats.cost}, upkeep ${stats.upkeep}/t, str ${stats.strength} [Key: ${idx + 1}]`}
+              title={t('{name}: cost {cost}, upkeep {upkeep}/t, strength {str} [key {key}]', { name: t(stats.label), cost: stats.cost, upkeep: stats.upkeep, str: stats.strength, key: idx + 1 })}
               className={`flex flex-col items-center px-2 py-1.5 rounded text-xs border transition-all relative ${
                 isActive
-                  ? 'bg-green-700 border-green-400 text-white'
+                  ? 'bg-green-700 border-green-400 text-[#fff]'
                   : canAfford
                   ? 'bg-gray-800 border-gray-600 text-white hover:bg-gray-700 hover:border-gray-400'
                   : 'bg-gray-900 border-gray-800 text-gray-600 cursor-not-allowed'
               }`}
             >
               <span className="absolute top-0.5 left-1 text-[9px] text-gray-500 font-mono">{idx + 1}</span>
-              <img src={stats.sprite} alt={stats.label} className="w-6 h-6 object-contain" />
-              <span className="mt-0.5 font-medium">{stats.label}</span>
+              <img src={stats.sprite} alt={t(stats.label)} className="w-6 h-6 object-contain" />
+              <span className="mt-0.5 font-medium">{t(stats.label)}</span>
               <span className="text-yellow-400">{stats.cost}💰</span>
               <span className="text-gray-400">↑{stats.upkeep}/t</span>
             </button>
@@ -116,10 +119,10 @@ export default function BottomPanel({
               key={type}
               onClick={() => onBuyStructure(type)}
               disabled={!canAfford}
-              title={`${label} — cost ${displayCost}${note ? ` (${note})` : ''}${stats.defense > 0 ? `, defense ${stats.defense}` : ''}${stats.upkeep > 0 ? `, upkeep ${stats.upkeep}/t` : ''}`}
+              title={t('{name}: cost {cost}', { name: label, cost: displayCost }) + (note ? ` (${note})` : '') + (stats.defense > 0 ? t(', defense {n}', { n: stats.defense }) : '') + (stats.upkeep > 0 ? t(', upkeep {n}/t', { n: stats.upkeep }) : '')}
               className={`flex flex-col items-center px-2 py-1.5 rounded text-xs border transition-all ${
                 isActive
-                  ? 'bg-blue-700 border-blue-400 text-white'
+                  ? 'bg-blue-700 border-blue-400 text-[#fff]'
                   : canAfford
                   ? 'bg-gray-800 border-gray-600 text-white hover:bg-gray-700'
                   : 'bg-gray-900 border-gray-800 text-gray-600 cursor-not-allowed'
@@ -129,7 +132,7 @@ export default function BottomPanel({
               <span className="mt-0.5 font-medium">{label}</span>
               <span className="text-yellow-400">{displayCost}💰</span>
               {stats.defense > 0 && <span className="text-gray-400">🛡{stats.defense}</span>}
-              {type === 'farm' && <span className="text-green-400">+4/tile</span>}
+              {type === 'farm' && <span className="text-green-400">{t('+4/tile')}</span>}
               {note && <span className="text-orange-400 text-[10px]">{note}</span>}
             </button>
           )
@@ -143,10 +146,10 @@ export default function BottomPanel({
         {canUndo && (
           <button
             onClick={onUndo}
-            title="Undo last action [Backspace / U]"
+            title={t("Undo last action [Backspace / U]")}
             className="px-3 py-2 rounded text-sm border border-gray-600 text-gray-300 hover:text-white hover:border-gray-400 transition-colors"
           >
-            ↩ Undo <span className="text-[10px] opacity-50 font-mono">⌫/U</span>
+            ↩ {t('Undo')} <span className="text-[10px] opacity-50 font-mono">⌫/U</span>
           </button>
         )}
         {mode.type !== 'idle' && (
@@ -154,15 +157,15 @@ export default function BottomPanel({
             onClick={onCancel}
             className="px-3 py-2 rounded text-sm border border-gray-600 text-gray-300 hover:text-white hover:border-gray-400 transition-colors"
           >
-            Cancel
+            {t("Cancel")}
           </button>
         )}
         <button
           onClick={onEndTurn}
-          title="End Turn [Enter]"
+          title={t("End Turn [Enter]")}
           className="px-4 py-2 rounded text-sm font-bold bg-yellow-500 hover:bg-yellow-400 text-black transition-colors"
         >
-          End Turn <span className="text-[10px] opacity-60 font-normal ml-1">↵/J</span>
+          {t('End Turn')} <span className="text-[10px] opacity-60 font-normal ml-1">↵/J</span>
         </button>
       </div>
     </div>
