@@ -122,6 +122,23 @@ src/
 
 ---
 
+## Make it yours
+
+1. Clone it and copy `.env.example` to `.env`. On Vercel, add the same names in the project settings.
+2. Fill in the values. They are read at build time, so rebuild after a change:
+
+| Variable | What it changes |
+|---|---|
+| `VITE_APP_NAME` | Product name, in the header and the page title |
+| `VITE_COMPANY_NAME` | Name before the product name and in the footer. Empty hides the footer |
+| `VITE_COMPANY_URL` | Link to your main site. Empty hides it |
+| `VITE_REPO_URL` | GitHub link in the header. Empty hides it |
+| `VITE_LOGO_URL` | Logo and tab icon. Empty uses `public/logo.svg` |
+| `VITE_SITE_URL` | Public address of the UI, for search engines and link previews |
+| `VITE_ANALYTICS_URL` | Address of an analytics script. Empty loads nothing |
+
+`bun run check:brand` builds the app as "Acme" and fails if the original brand is still in it.
+
 ## Local Development
 
 ```bash
@@ -138,7 +155,7 @@ npm run preview    # preview production build locally
 1. Push to GitHub.
 2. Import the repo in [vercel.com](https://vercel.com).
 3. Framework preset: **Vite** (auto-detected).
-4. In your Vercel project → Settings → Domains, add `antiyoy.glasscube.uz` and point a CNAME at `cname.vercel-dns.com`.
+4. In your Vercel project → Settings → Domains, add your domain and point a CNAME at `cname.vercel-dns.com`.
 
 No environment variables required.
 

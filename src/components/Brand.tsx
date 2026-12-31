@@ -1,7 +1,7 @@
 import { COOKED } from "../lib/kitchen";
 import { getLang } from "../lib/i18n";
+import { APP, COMPANY, COMPANY_URL, LOGO, REPO } from "../brand";
 
-export const REPO = "https://github.com/nodiry/web-antiyoy";
 
 export const GithubIcon = ({ size = 15 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
@@ -15,9 +15,15 @@ export const navLink =
 export function Brand({ href }: { href: string }) {
   return (
     <a href={href} className="flex min-w-0 items-center gap-2">
-      <img src="/favicon.png" alt="" className="h-6 w-6 shrink-0" />
+      <img src={LOGO} alt="" className="h-6 w-6 shrink-0" />
       <span className="truncate text-sm font-bold tracking-tight text-white">
-        glasscube <span className="font-medium text-gray-400">Antiyoy</span>
+        {COMPANY ? (
+          <>
+            {COMPANY} <span className="font-medium text-gray-400">{APP}</span>
+          </>
+        ) : (
+          APP
+        )}
       </span>
     </a>
   );
@@ -26,28 +32,34 @@ export function Brand({ href }: { href: string }) {
 export function SiteLinks() {
   return (
     <>
-      <a href={REPO} target="_blank" rel="noreferrer" className={navLink}>
-        <GithubIcon />
-        <span className="hidden sm:inline">GitHub</span>
-      </a>
-      <a href="https://glasscube.uz" className={navLink}>
-        glasscube.uz
-      </a>
+      {REPO && (
+        <a href={REPO} target="_blank" rel="noreferrer" className={navLink}>
+          <GithubIcon />
+          <span className="hidden sm:inline">GitHub</span>
+        </a>
+      )}
+      {COMPANY_URL && (
+        <a href={COMPANY_URL} className={navLink}>
+          {new URL(COMPANY_URL).host}
+        </a>
+      )}
     </>
   );
 }
 
 export function Cooked() {
   const [before, after] = COOKED[getLang()];
+  if (!COMPANY) return null;
   return (
     <p className="text-center text-xs text-gray-500">
       {before}
-      <a
-        href="https://glasscube.uz"
-        className="text-gray-300 underline underline-offset-4 hover:text-white"
-      >
-        glasscube
-      </a>
+      {COMPANY_URL ? (
+        <a href={COMPANY_URL} className="text-gray-300 underline underline-offset-4 hover:text-white">
+          {COMPANY}
+        </a>
+      ) : (
+        COMPANY
+      )}
       {after}
     </p>
   );

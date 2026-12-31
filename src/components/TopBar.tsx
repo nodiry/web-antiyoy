@@ -2,7 +2,8 @@ import { useState, useRef, useEffect } from "react";
 import { GameState } from "../types";
 import { t } from "../lib/i18n";
 import type { Lang } from "../lib/lang";
-import { Brand, SiteLinks, REPO, GithubIcon } from "./Brand";
+import { APP, COMPANY_URL, LOGO, REPO } from "../brand";
+import { Brand, SiteLinks, GithubIcon } from "./Brand";
 import { LangMenu } from "./LangMenu";
 import {
   getProvinces,
@@ -243,8 +244,8 @@ export default function TopBar({
       >
         {/* Logo + Turn */}
         <div className="flex items-center gap-1.5 flex-shrink-0">
-          <a href="#" aria-label="glasscube Antiyoy">
-            <img src="/favicon.png" alt="" className="w-6 h-6" />
+          <a href="#" aria-label={APP}>
+            <img src={LOGO} alt="" className="w-6 h-6" />
           </a>
           <span className="text-gray-600 text-[11px] font-mono">
             T{state.turn}
@@ -379,12 +380,16 @@ export default function TopBar({
               {t("New Game")}
             </button>
             <div className="flex items-center justify-between border-t border-gray-800 pt-2 text-xs">
-              <a href={REPO} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-gray-400 hover:text-white">
-                <GithubIcon size={13} /> GitHub
-              </a>
-              <a href="https://glasscube.uz" className="text-gray-400 hover:text-white">
-                glasscube.uz
-              </a>
+              {REPO && (
+                <a href={REPO} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-gray-400 hover:text-white">
+                  <GithubIcon size={13} /> GitHub
+                </a>
+              )}
+              {COMPANY_URL && (
+                <a href={COMPANY_URL} className="text-gray-400 hover:text-white">
+                  {new URL(COMPANY_URL).host}
+                </a>
+              )}
             </div>
           </div>
         )}
